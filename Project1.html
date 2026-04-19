@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trình mô phỏng thuật toán sắp xếp</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+        background-color: #f0f2f5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 25px;
+      }
+
+      /* CSS BẢNG ĐIỀU KHIỂN*/
+      #tab {
+        margin-bottom: 20px;
+        display: flex;
+        gap: 200px;
+        justify-content: center;
+      }
+
+      #array-container {
+        background-color: white;
+        width: 700px;
+        height: 350px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        margin-bottom: 20px;
+
+        display: flex;
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 2px;
+      }
+      .compare-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .algorithm-label {
+        margin: 0;
+        padding: 5px 15px;
+        background-color: #3498db;
+        color: white;
+        border-radius: 20px;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      #compare-container {
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+        justify-content: center;
+        align-items: flex-start;
+      }
+      .container {
+        width: 500px;
+        height: 350px;
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+
+        display: flex;
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 2px;
+      }
+
+      .controls {
+        background-color: #ffffff;
+        width: 700px;
+        height: 140px;
+        margin: auto;
+        margin-bottom: 50px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+
+        display: flex;
+        gap: 10px;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+      }
+      .control-panel {
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+      button:hover {
+        opacity: 0.9;
+      }
+      button:disabled {
+        cursor: not-allowed;
+      }
+      label {
+        font-size: 16px;
+        font-weight: 600;
+        color: black;
+      }
+
+      input[type="range"] {
+        cursor: pointer;
+      }
+      input[type="number"] {
+        padding: 8px;
+        width: 70px;
+        font-size: 15px;
+        border-radius: 6px;
+        border: 1px solid;
+        border-color: #2563eb;
+        text-align: center;
+      }
+      select {
+        cursor: pointer;
+        border-radius: 3px;
+        border-color: #2563eb;
+        text-align: center;
+        padding: 4px;
+        font-size: 15px;
+      }
+      .bar {
+        flex: 1;
+        background-color: #3498db;
+        border-radius: 4px 4px 0 0;
+        transition: height 0.1s ease;
+      }
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Tab chọn chế độ-->
+    <div id="tab">
+      <button id="single-view" style="background-color: #3b82f6">
+        Mô phỏng thuật toán
+      </button>
+      <button id="compare-view" style="background-color: #3b82f6">
+        So sánh hai thuật toán
+      </button>
+    </div>
+    <!-- Chế độ mô phỏng từng thuật toán-->
+    <div id="single-tab">
+      <div id="single-controls" class="controls">
+        <div class="control-panel">
+          <label for="sort"
+            >Thuật toán:
+            <select id="sort">
+              <option value="bubble">Bubble Sort</option>
+              <option value="selection">Selection Sort</option>
+              <option value="insertion">Insertion Sort</option>
+              <option value="quick">Quick Sort</option>
+              <option value="merge">Merge Sort</option>
+            </select>
+          </label>
+          <label for="size-slider"
+            >Kích thước mảng:
+            <input type="number" id="size-slider" min="5" max="30" value="10" />
+          </label>
+        </div>
+        <div class="control-panel">
+          <button id="btn-action" style="background-color: #64748b">
+            Tạo mảng mới
+          </button>
+          <label for="speed-slider"
+            >Tốc độ sắp xếp:
+            <input
+              type="range"
+              id="speed-slider"
+              min="2"
+              max="10"
+              value="5"
+              style="direction: ltr"
+            />
+          </label>
+        </div>
+        <div class="control-panel">
+          <button id="btn-sort" style="background-color: #3b82f6">
+            Bắt đầu
+          </button>
+          <button id="btn-pause" style="background-color: #ef4444">
+            Tạm dừng
+          </button>
+        </div>
+      </div>
+      <div id="array-container"></div>
+    </div>
+    <!-- Chế độ so sánh 2 thuật toán-->
+    <div id="compare-tab" class="hidden">
+      <div id="compare-controls" class="controls">
+        <div class="control-panel">
+          <label for="sort-1"
+            >Thuật toán 1:
+            <select id="sort-1">
+              <option value="bubble">Bubble Sort</option>
+              <option value="selection">Selection Sort</option>
+              <option value="insertion">Insertion Sort</option>
+              <option value="quick">Quick Sort</option>
+              <option value="merge">Merge Sort</option>
+            </select>
+          </label>
+          <label for="sort-2"
+            >Thuật toán 2:
+            <select id="sort-2">
+              <option value="bubble">Bubble Sort</option>
+              <option value="selection">Selection Sort</option>
+              <option value="insertion">Insertion Sort</option>
+              <option value="quick">Quick Sort</option>
+              <option value="merge">Merge Sort</option>
+            </select>
+          </label>
+          <label for="cp-size-slider"
+            >Kích thước mảng:
+            <input
+              type="number"
+              id="cp-size-slider"
+              min="5"
+              max="30"
+              value="10"
+            />
+          </label>
+        </div>
+        <div class="control-panel">
+          <button id="cp-btn-action" style="background-color: #64748b">
+            Tạo mảng mới
+          </button>
+          <label for="cp-speed-slider"
+            >Tốc độ sắp xếp:
+            <input
+              type="range"
+              id="cp-speed-slider"
+              min="2"
+              max="10"
+              value="5"
+              style="direction: ltr"
+            />
+          </label>
+        </div>
+        <div class="control-panel">
+          <button id="cp-btn-sort" style="background-color: #3b82f6">
+            Bắt đầu
+          </button>
+          <button id="cp-btn-pause" style="background-color: #ef4444">
+            Tạm dừng
+          </button>
+        </div>
+      </div>
+      <div id="compare-container">
+        <div class="compare-box">
+          <h3 class="algorithm-label">Thuật toán 1</h3>
+          <div id="compare-container-1" class="container"></div>
+        </div>
+        <div class="compare-box">
+          <h3 class="algorithm-label">Thuật toán 2</h3>
+          <div id="compare-container-2" class="container"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+    const nutTaoMang = document.getElementById("btn-action");
+    const nutSapXep = document.getElementById("btn-sort");
+    const kichThuocMang = document.getElementById("size-slider");
+    const hopChuaChinh = document.getElementById("array-container");
+    const thuatToan = document.getElementById("sort");
+    const speed = document.getElementById("speed-slider");
+    const pause = document.getElementById("btn-pause");
+    let tocDo = 300;
+
+    const singleView = document.getElementById("single-view");
+    const compareView = document.getElementById("compare-view");
+    singleView.addEventListener("click", () => {
+      compareView.style.opacity = "0.8";
+      singleView.style.opacity = "1";
+    });
+    compareView.addEventListener("click", () => {
+      singleView.style.opacity = "0.8";
+      compareView.style.opacity = "1";
+    });
+    ///- Hàm ngủ
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    /// Hàm Pause
+    let isPause = false;
+    let pauseResolver = [];
+    async function checkPaused() {
+      if (isPause) {
+        await new Promise((resolve) => {
+          pauseResolver.push(resolve);
+        });
+      }
+    }
+    function resetPause(btn) {
+      isPause = false;
+      btn.innerText = "Tạm dừng";
+      btn.style.backgroundColor = "#ef4444";
+      pauseResolver.forEach((resolve) => resolve());
+      pauseResolver = [];
+    }
+
+    function handlePause(btn) {
+      if (!isPause) {
+        isPause = true;
+        btn.innerText = "Tiếp tục";
+        btn.style.backgroundColor = "#2ecc71";
+      } else {
+        isPause = false;
+        btn.innerText = "Tạm dừng";
+        btn.style.backgroundColor = "#ef4444";
+        pauseResolver.forEach((resolve) => resolve());
+        pauseResolver = [];
+      }
+    }
+
+    pause.addEventListener("click", () => handlePause(pause));
+    ///---Tạo mảng mới
+    nutTaoMang.addEventListener("click", taoMang);
+
+    function taoMang() {
+      hopChuaChinh.innerHTML = "";
+      let soLuong = parseInt(kichThuocMang.value);
+      for (let i = 0; i < soLuong; i++) {
+        const cotMoi = document.createElement("div");
+        const chieuCao = Math.floor(Math.random() * 90) + 5;
+        cotMoi.style.height = chieuCao + "%";
+        cotMoi.classList.add("bar");
+        hopChuaChinh.appendChild(cotMoi);
+      }
+    }
+    //-- sắp xếp mảng
+    speed.addEventListener("input", () => {
+      tocDo = 1000 / parseInt(speed.value);
+    });
+    nutSapXep.addEventListener("click", async () => {
+      resetPause(pause);
+      let thuatToanDaChon = thuatToan.value;
+      const mang = hopChuaChinh.querySelectorAll(".bar");
+      const n = mang.length;
+
+      nutSapXep.disabled = true;
+      nutSapXep.style.opacity = "0.9";
+
+      nutTaoMang.disabled = true;
+      nutTaoMang.style.opacity = "0.9";
+
+      if (thuatToanDaChon == "bubble") await bubbleSort(mang, n);
+      else if (thuatToanDaChon == "selection") await selectionSort(mang, n);
+      else if (thuatToanDaChon == "insertion") await insertionSort(mang, n);
+      else if (thuatToanDaChon == "quick") await quickSort(mang, 0, n - 1);
+      else if (thuatToanDaChon == "merge") await mergeSort(mang, 0, n - 1);
+
+      nutSapXep.disabled = false;
+      nutSapXep.style.opacity = "1";
+      nutTaoMang.disabled = false;
+      nutTaoMang.style.opacity = "1";
+    });
+
+    //-- Bubble Sort
+    async function bubbleSort(cot, n) {
+      for (let i = 0; i < n - 1; i++) {
+        let daHoanDoi = false;
+        for (let j = 0; j < n - i - 1; j++) {
+          const cotTruoc = cot[j];
+          const cotSau = cot[j + 1];
+
+          cotTruoc.style.backgroundColor = "#f1c40f";
+          cotSau.style.backgroundColor = "#f1c40f";
+          await sleep(tocDo);
+          await checkPaused();
+          const chieuCao1 = parseInt(cotTruoc.style.height);
+          const chieuCao2 = parseInt(cotSau.style.height);
+          if (chieuCao1 > chieuCao2) {
+            daHoanDoi = true;
+            cotTruoc.style.backgroundColor = "#e74c3c";
+            cotSau.style.backgroundColor = "#e74c3c";
+            await sleep(tocDo);
+            await checkPaused();
+
+            cotTruoc.style.height = chieuCao2 + "%";
+            cotSau.style.height = chieuCao1 + "%";
+            await sleep(tocDo);
+            await checkPaused();
+          }
+          if (cotTruoc.style.backgroundColor !== "rgb(46, 204, 113)")
+            cotTruoc.style.backgroundColor = "#3498db";
+
+          if (cotSau.style.backgroundColor !== "rgb(46, 204, 113)")
+            cotSau.style.backgroundColor = "#3498db";
+        }
+        cot[n - 1 - i].style.backgroundColor = "#2ecc71";
+        if (!daHoanDoi) {
+          for (let k = 0; k < n; k++) {
+            cot[k].style.backgroundColor = "#2ecc71";
+          }
+          break;
+        }
+      }
+    }
+    //---Selection Sort
+
+    async function selectionSort(cot, n) {
+      for (let i = 0; i < n - 1; i++) {
+        let minIndex = i;
+        cot[minIndex].style.backgroundColor = "#e74c3c"; // min hiện tại
+
+        for (let j = i + 1; j < n; j++) {
+          cot[j].style.backgroundColor = "#f1c40f"; // đang so sánh
+          await sleep(tocDo);
+          await checkPaused();
+
+          const hMin = parseInt(cot[minIndex].style.height);
+          const hJ = parseInt(cot[j].style.height);
+
+          if (hJ < hMin) {
+            cot[minIndex].style.backgroundColor = "#3498db";
+            minIndex = j;
+            cot[minIndex].style.backgroundColor = "#e74c3c";
+          } else {
+            cot[j].style.backgroundColor = "#3498db";
+          }
+        }
+
+        if (minIndex !== i) {
+          await sleep(tocDo);
+          await checkPaused();
+          let temp = cot[i].style.height;
+          cot[i].style.height = cot[minIndex].style.height;
+          cot[minIndex].style.height = temp;
+        }
+
+        cot[i].style.backgroundColor = "#2ecc71";
+      }
+
+      // phần tử cuối cùng
+      cot[n - 1].style.backgroundColor = "#2ecc71";
+    }
+
+    ///-- Insertion sort
+    async function insertionSort(cot, n) {
+      for (let i = 1; i < n; i++) {
+        let x = parseInt(cot[i].style.height);
+        let pos = i;
+        cot[i].style.backgroundColor = "#e74c3c"; /// key
+        await sleep(tocDo);
+        await checkPaused();
+
+        while (pos > 0 && x < parseInt(cot[pos - 1].style.height)) {
+          cot[pos - 1].style.backgroundColor = "#f1c40f"; // phần tử đang so sánh với key
+          await sleep(tocDo);
+          await checkPaused();
+
+          cot[pos].style.height = cot[pos - 1].style.height; /// đổi chỗ
+          cot[pos - 1].style.backgroundColor = "#2ecc71";
+          pos--;
+          await sleep(tocDo);
+          await checkPaused();
+        }
+        cot[pos].style.height = x + "%";
+        cot[pos].style.backgroundColor = "#2ecc71";
+        for (let k = 0; k <= i; k++) {
+          if (k !== pos) cot[k].style.backgroundColor = "#2ecc71";
+        }
+      }
+    }
+
+    ///-- Quick Sort
+
+    async function quickSort(cot, l, r) {
+      if (l >= r) return;
+      let i = l,
+        j = r;
+
+      let chot = Math.floor((l + r) / 2);
+      let key = parseInt(cot[chot].style.height); // phần tử chốt
+      cot[chot].style.backgroundColor = "#e74c3c";
+      await sleep(tocDo);
+      await checkPaused();
+
+      while (i <= j) {
+        while (parseInt(cot[i].style.height) < key) i++;
+        while (parseInt(cot[j].style.height) > key) j--;
+        if (i <= j) {
+          /// đổi chỗ
+          cot[i].style.backgroundColor = "#f1c40f";
+          cot[j].style.backgroundColor = "#f1c40f";
+          await sleep(tocDo);
+          await checkPaused();
+
+          let temp = cot[i].style.height;
+          cot[i].style.height = cot[j].style.height;
+          cot[j].style.height = temp;
+          await sleep(tocDo);
+          await checkPaused();
+
+          cot[i].style.backgroundColor = "#3498db";
+          cot[j].style.backgroundColor = "#3498db";
+          await sleep(tocDo);
+          await checkPaused();
+
+          i++;
+          j--;
+        }
+      }
+      cot[chot].style.backgroundColor = "#3498db";
+      /// đệ quy 2 phần
+      if (l < j) await quickSort(cot, l, j);
+      if (r > i) await quickSort(cot, i, r);
+    }
+
+    ///--Merge Sort
+    ///-- Thuật toán Merge Sort
+    async function mergeSort(cot, l, r) {
+      if (l >= r) {
+        return;
+      }
+      const m = Math.floor(l + (r - l) / 2);
+      await mergeSort(cot, l, m);
+      await mergeSort(cot, m + 1, r);
+      await merge(cot, l, m, r);
+    }
+
+    async function merge(cot, l, m, r) {
+      const n1 = m - l + 1;
+      const n2 = r - m;
+      let leftArr = [];
+      let rightArr = [];
+
+      for (let i = 0; i < n1; i++) leftArr[i] = cot[l + i].style.height;
+      for (let j = 0; j < n2; j++) rightArr[j] = cot[m + 1 + j].style.height;
+
+      let i = 0,
+        j = 0,
+        k = l;
+      while (i < n1 && j < n2) {
+        cot[l + i].style.backgroundColor = "#f1c40f";
+        cot[m + 1 + j].style.backgroundColor = "#f1c40f";
+
+        await sleep(tocDo);
+        await checkPaused();
+
+        if (parseInt(leftArr[i]) <= parseInt(rightArr[j])) {
+          cot[k].style.height = leftArr[i];
+          i++;
+        } else {
+          cot[k].style.height = rightArr[j];
+          j++;
+        }
+
+        cot[k].style.backgroundColor = "#e74c3c";
+        k++;
+      }
+      while (i < n1) {
+        await sleep(tocDo);
+        await checkPaused();
+        cot[k].style.height = leftArr[i];
+        cot[k].style.backgroundColor = "#e74c3c";
+        i++;
+        k++;
+      }
+      while (j < n2) {
+        await sleep(tocDo);
+        await checkPaused();
+        cot[k].style.height = rightArr[j];
+        cot[k].style.backgroundColor = "#e74c3c";
+        j++;
+        k++;
+      }
+      for (let x = l; x <= r; x++) {
+        await sleep(tocDo / 2);
+        cot[x].style.backgroundColor = "#2ecc71";
+      }
+    }
+    /// So sánh 2 thuật toán
+    const kichThuocHaiMang = document.getElementById("cp-size-slider");
+    const hopChua1 = document.getElementById("compare-container-1");
+    const hopChua2 = document.getElementById("compare-container-2");
+    const cpspeed = document.getElementById("cp-speed-slider");
+    const nutTaoMangKep = document.getElementById("cp-btn-action");
+    const nutSoSanh = document.getElementById("cp-btn-sort");
+    const cpPause = document.getElementById("cp-btn-pause");
+    const compareTab = document.getElementById("compare-tab");
+    const singleTab = document.getElementById("single-tab");
+    const btnSingleTab = document.getElementById("single-view");
+    const btnCompareTab = document.getElementById("compare-view");
+
+    /// Chọn tab
+    btnSingleTab.addEventListener("click", () => {
+      singleTab.classList.remove("hidden");
+      compareTab.classList.add("hidden");
+    });
+    btnCompareTab.addEventListener("click", () => {
+      compareTab.classList.remove("hidden");
+      singleTab.classList.add("hidden");
+    });
+
+    cpspeed.addEventListener("input", () => {
+      tocDo = 1000 / parseInt(cpspeed.value);
+    });
+
+    cpPause.addEventListener("click", () => handlePause(cpPause));
+    ///-- Hàm tạo 2 mảng
+    nutTaoMangKep.addEventListener("click", taoMangKep);
+    function taoMangKep() {
+      hopChua1.innerHTML = "";
+      hopChua2.innerHTML = "";
+      const soLuong = parseInt(kichThuocHaiMang.value);
+      for (let i = 0; i < soLuong; i++) {
+        let cotMoi1 = document.createElement("div");
+        let chieuCaoChung = Math.floor(Math.random() * 90) + 5;
+        cotMoi1.style.height = chieuCaoChung + "%";
+        cotMoi1.classList.add("bar");
+        hopChua1.appendChild(cotMoi1);
+        let cotMoi2 = document.createElement("div");
+        cotMoi2.style.height = chieuCaoChung + "%";
+        cotMoi2.classList.add("bar");
+        hopChua2.appendChild(cotMoi2);
+      }
+    }
+
+    ///- Hàm so sánh 2 mảng
+
+    nutSoSanh.addEventListener("click", async () => {
+      let thuatToan1 = document.getElementById("sort-1").value;
+      let thuatToan2 = document.getElementById("sort-2").value;
+      const cot1 = hopChua1.querySelectorAll(".bar");
+      const cot2 = hopChua2.querySelectorAll(".bar");
+
+      nutSoSanh.disabled = true;
+      nutSoSanh.style.opacity = "0.9";
+      nutTaoMangKep.disabled = true;
+      nutTaoMangKep.style.opacity = "0.9";
+
+      await Promise.all([sapXep(thuatToan1, cot1), sapXep(thuatToan2, cot2)]);
+
+      nutSoSanh.disabled = false;
+      nutSoSanh.style.opacity = "1";
+      nutTaoMangKep.disabled = false;
+      nutTaoMangKep.style.opacity = "1";
+    });
+    async function sapXep(thuatToan, cot) {
+      let n = cot.length;
+      if (thuatToan == "bubble") await bubbleSort(cot, n);
+      else if (thuatToan == "selection") await selectionSort(cot, n);
+      else if (thuatToan == "insertion") await insertionSort(cot, n);
+      else if (thuatToan == "quick") await quickSort(cot, 0, n - 1);
+      else if (thuatToan == "merge") await mergeSort(cot, 0, n - 1);
+    }
+  </script>
+</html>
