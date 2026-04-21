@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Lab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar glass">
+            <div class="logo">Sorting Lab</div>
+            <p class="subtitle">Trực quan hóa thuật toán</p>
+            <nav class="view-switch">
+                <button id="single-view" class="nav-btn active">Mô phỏng đơn</button>
+                <button id="compare-view" class="nav-btn">So sánh thuật toán</button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <!-- TAB 1: MÔ PHỎNG ĐƠN -->
+            <section id="single-tab" class="mode-panel">
+                <div class="control-header glass">
+                    <div class="input-group">
+                        <div class="field">
+                            <label>Thuật toán</label>
+                            <select id="sort">
+                                <option value="bubble">Bubble Sort</option>
+                                <option value="selection">Selection Sort</option>
+                                <option value="insertion">Insertion Sort</option>
+                                <option value="quick">Quick Sort</option>
+                                <option value="merge">Merge Sort</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Số phần tử</label>
+                            <input type="number" id="size-slider" min="5" max="100" value="30">
+                        </div>
+                        <div class="field slider-field">
+                            <label>Tốc độ mô phỏng</label>
+                            <input type="range" id="speed-slider" min="1" max="60" value="25">
+                        </div>
+                    </div>
+                    <div class="action-group">
+                        <button id="btn-action" class="btn secondary">Tạo mảng</button>
+                        <button id="btn-sort" class="btn primary">Bắt đầu</button>
+                        <button id="btn-pause" class="btn danger">Tạm dừng</button>
+                        <button id="btn-reset" class="btn ghost">Reset</button>
+                    </div>
+                </div>
+
+                <div class="display-area glass">
+                    <div id="array-container" class="bars-container"></div>
+                    <div class="stats-bar">
+                        <div class="stat-item"><span>So sánh</span><strong id="single-comparisons">0</strong></div>
+                        <div class="stat-item"><span>Hoán đổi</span><strong id="single-swaps">0</strong></div>
+                        <div class="stat-item"><span>Thời gian</span><strong id="single-time">0 ms</strong></div>
+                        <div class="stat-item"><span>Khung hình</span><strong id="single-fps">0 FPS</strong></div>
+                        <div class="stat-item"><span>Hiệu suất</span><strong id="single-throughput">0 ops/s</strong></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: SO SÁNH -->
+            <section id="compare-tab" class="mode-panel hidden">
+                <div class="control-header glass">
+                    <div class="input-group compare-grid">
+                        <div class="field">
+                            <label>Thuật toán 1</label>
+                            <select id="sort-1"><option value="bubble">Bubble</option><option value="selection">Selection</option><option value="quick">Quick</option><option value="merge">Merge</option></select>
+                        </div>
+                        <div class="field">
+                            <label>Thuật toán 2</label>
+                            <select id="sort-2"><option value="quick">Quick</option><option value="bubble">Bubble</option><option value="merge">Merge</option><option value="selection">Selection</option></select>
+                        </div>
+                        <div class="field">
+                            <label>Số lượng</label>
+                            <input type="number" id="cp-size-slider" min="5" max="100" value="30">
+                        </div>
+                        <div class="field slider-field">
+                            <label>Tốc độ</label>
+                            <input type="range" id="cp-speed-slider" min="1" max="60" value="25">
+                        </div>
+                    </div>
+                    <div class="action-group">
+                        <button id="cp-btn-action" class="btn secondary">Tạo mảng</button>
+                        <button id="cp-btn-sort" class="btn primary">Bắt đầu</button>
+                        <button id="cp-btn-pause" class="btn danger">Tạm dừng</button>
+                        <button id="cp-btn-reset" class="btn ghost">Reset</button>
+                    </div>
+                </div>
+
+                <div class="compare-layout">
+                    <div class="compare-box glass">
+                        <div id="compare-container-1" class="bars-container small"></div>
+                        <div class="stats-mini">
+                            <p>T: <strong id="compare-1-time">0 ms</strong></p>
+                            <p>Ops: <strong id="compare-1-throughput">0</strong></p>
+                        </div>
+                    </div>
+                    <div class="compare-box glass">
+                        <div id="compare-container-2" class="bars-container small"></div>
+                        <div class="stats-mini">
+                            <p>T: <strong id="compare-2-time">0 ms</strong></p>
+                            <p>Ops: <strong id="compare-2-throughput">0</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
